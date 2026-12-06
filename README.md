@@ -81,22 +81,22 @@ Explore the dashboard pages, visualizations, and KPIs.
 
 ## Dashboard Preview
 ### 1. Executive Dashboard
-![Executive Dashboard](executive-dashboard.png)
+![Executive Dashboard](executive-dashboard.png.png)
 
 ### 2. Sales Dashboard
-![Sales Dashboard](sales-dashboard.png)
+![Sales Dashboard](sales-dashboard.png.png)
 
 ### 3. Customers Dashboard
-![Customers Dashboard](customers-dashboard.png)
+![Customers Dashboard](customers-dashboard.png.png)
 
 ### 4. Returns and Operations Dashboard
-![Returns and Operations Dashboard](returns-and-operations-dashboard.png)
+![Returns and Operations Dashboard](returns-and-operations-dashboard.png.png)
 
 ### 5. Product and Profitability Dashboard
-![Product and Profitability Dashboard](product-and-profitability-dashboard.png)
+![Product and Profitability Dashboard](product-and-profitability-dashboard.png.png)
 
 ### 6. Management Insight Dashboard
-![Management Insight Dashboard](management-insight-dashboard.png)
+![Management Insight Dashboard](management-insight-dashboard.png.png)
 
 12. Conclusion
 This project demonstrates practical experience in data cleaning, data transformation, data modeling, DAX calculations, data visualization, and business analysis using Power BI.
