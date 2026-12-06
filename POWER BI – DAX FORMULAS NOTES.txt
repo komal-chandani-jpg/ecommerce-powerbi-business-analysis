@@ -1,0 +1,373 @@
+POWER BI – DAX FORMULAS NOTES
+
+1. TOTAL SALES
+
+Purpose: Calculates total sales while excluding cancelled orders.
+
+Total Sales =
+CALCULATE(
+    SUM(Orders[SalesAmount]),
+    Orders[OrderStatus] <> "Cancelled"
+)
+
+
+2. TOTAL PROFIT
+
+Purpose: Calculates total profit while excluding cancelled orders.
+
+Total Profit =
+CALCULATE(
+    SUM(Orders[Profit]),
+    Orders[OrderStatus] <> "Cancelled"
+)
+
+
+3. TOTAL ORDERS
+
+Purpose: Counts unique orders while excluding cancelled orders.
+
+Total Orders =
+CALCULATE(
+    DISTINCTCOUNT(Orders[OrderID]),
+    Orders[OrderStatus] <> "Cancelled"
+)
+
+
+4. TOTAL CUSTOMERS
+
+Purpose: Counts unique customers from non-cancelled orders.
+
+Total Customers =
+CALCULATE(
+    DISTINCTCOUNT(Orders[CustomerID]),
+    Orders[OrderStatus] <> "Cancelled"
+)
+
+
+5. TOTAL QUANTITY
+
+Purpose: Calculates the total quantity from non-cancelled orders.
+
+Total Quantity =
+CALCULATE(
+    SUM(Orders[Quantity]),
+    Orders[OrderStatus] <> "Cancelled"
+)
+
+
+6. PROFIT MARGIN %
+
+Purpose: Calculates profit as a percentage of total sales.
+
+Profit Margin % =
+DIVIDE(
+    [Total Profit],
+    [Total Sales]
+)
+
+
+7. AOV (AVERAGE ORDER VALUE)
+
+Purpose: Calculates the average sales value per order.
+
+AOV =
+DIVIDE(
+    [Total Sales],
+    [Total Orders]
+)
+
+
+8. CALCULATE – ELECTRONICS SALES
+
+Purpose: Calculates sales only for the Electronics category.
+
+Electronics Sales =
+CALCULATE(
+    [Total Sales],
+    Products[Category] = "Electronics"
+)
+
+
+9. CALCULATE – FURNITURE SALES
+
+Purpose: Calculates sales only for the Furniture category.
+
+Furniture Sales =
+CALCULATE(
+    [Total Sales],
+    Products[Category] = "Furniture"
+)
+
+
+10. SUMX – TOTAL RETURN VALUE
+
+Purpose: Calculates return value row by row using Return Quantity × Product Unit Price and then sums the result.
+
+Total Return Value =
+SUMX(
+    Returns,
+    Returns[ReturnQty] * RELATED(Products[UnitPrice])
+)
+
+
+11. AVERAGEX – AVERAGE SALES PER ORDER
+
+Purpose: Calculates the average sales value per non-cancelled order.
+
+Average Sales per Order =
+AVERAGEX(
+    FILTER(
+        Orders,
+        Orders[OrderStatus] <> "Cancelled"
+    ),
+    Orders[SalesAmount]
+)
+
+
+12. AVERAGEX – AVERAGE RETURN QUANTITY
+
+Purpose: Calculates the average quantity returned per return record.
+
+Average Return Qty =
+AVERAGEX(
+    Returns,
+    Returns[ReturnQty]
+)
+
+
+13. AVERAGEX – AVERAGE PROFIT PER ORDER
+
+Purpose: Calculates the average profit per non-cancelled order.
+
+Average Profit per Order =
+AVERAGEX(
+    FILTER(
+        Orders,
+        Orders[OrderStatus] <> "Cancelled"
+    ),
+    Orders[Profit]
+)
+
+
+14. ALL – TOTAL SALES ALL PRODUCTS
+
+Purpose: Removes product filters and calculates the overall total sales.
+
+Total Sales All Products =
+CALCULATE(
+    [Total Sales],
+    ALL(Products)
+)
+
+
+15. PREVIOUS YEAR SALES
+
+Purpose: Calculates sales for the previous year.
+
+Previous Year Sales =
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+
+16. YOY GROWTH %
+
+Purpose: Calculates the percentage growth in sales compared with the previous year.
+
+YoY Growth % =
+DIVIDE(
+    [Total Sales] - [Previous Year Sales],
+    [Previous Year Sales]
+)
+
+
+17. PREVIOUS MONTH SALES
+
+Purpose: Calculates sales for the previous month.
+
+Previous Month Sales =
+CALCULATE(
+    [Total Sales],
+    DATEADD('Date'[Date], -1, MONTH)
+)
+
+
+18. MOM GROWTH %
+
+Purpose: Calculates the percentage growth in sales compared with the previous month.
+
+MoM Growth % =
+DIVIDE(
+    [Total Sales] - [Previous Month Sales],
+    [Previous Month Sales]
+)
+
+
+19. YTD SALES
+
+Purpose: Calculates cumulative sales from the beginning of the year up to the current date.
+
+YTD Sales =
+TOTALYTD(
+    [Total Sales],
+    'Date'[Date]
+)
+
+
+20. YTD PROFIT
+
+Purpose: Calculates cumulative profit from the beginning of the year up to the current date.
+
+YTD Profit =
+TOTALYTD(
+    [Total Profit],
+    'Date'[Date]
+)
+
+
+21. PREVIOUS YEAR PROFIT
+
+Purpose: Calculates profit for the previous year.
+
+Previous Year Profit =
+CALCULATE(
+    [Total Profit],
+    SAMEPERIODLASTYEAR('Date'[Date])
+)
+
+
+22. PROFIT YOY GROWTH %
+
+Purpose: Calculates the percentage growth in profit compared with the previous year.
+
+Profit YoY Growth % =
+DIVIDE(
+    [Total Profit] - [Previous Year Profit],
+    [Previous Year Profit]
+)
+
+
+23. PRODUCT SALES RANK
+
+Purpose: Ranks products based on their total sales.
+
+Product Sales Rank =
+RANKX(
+    ALL(Products[ProductName]),
+    [Total Sales],
+    [Total Sales],
+    DESC
+)
+
+
+24. CUSTOMER SALES RANK
+
+Purpose: Ranks customers based on their total sales.
+
+Customer Sales Rank =
+RANKX(
+    ALL(Customers[CustomerName]),
+    [Total Sales],
+    [Total Sales],
+    DESC
+)
+
+
+25. PRODUCT CONTRIBUTION %
+
+Purpose: Calculates each product's contribution to total sales.
+
+Product Contribution % =
+DIVIDE(
+    [Total Sales],
+    CALCULATE(
+        [Total Sales],
+        ALL(Products[ProductID])
+    )
+)
+
+
+26. CUSTOMER CONTRIBUTION %
+
+Purpose: Calculates each customer's contribution to total sales.
+
+Customer Contribution % =
+DIVIDE(
+    [Total Sales],
+    CALCULATE(
+        [Total Sales],
+        ALL(Customers[CustomerName])
+    )
+)
+
+
+27. RETURN RATE %
+
+Purpose: Calculates returned quantity as a percentage of total quantity.
+
+Return Rate % =
+DIVIDE(
+    SUM(Returns[ReturnQty]),
+    [Total Quantity]
+)
+
+
+28. CANCELLATION RATE %
+
+Purpose: Calculates the percentage of cancelled orders out of total orders.
+
+Cancellation Rate % =
+DIVIDE(
+    CALCULATE(
+        DISTINCTCOUNT(Orders[OrderID]),
+        Orders[OrderStatus] = "Cancelled"
+    ),
+    DISTINCTCOUNT(Orders[OrderID])
+)
+
+
+29. CUSTOMER ORDER COUNT
+
+Purpose: Calculates the number of non-cancelled orders for each customer.
+
+Customer Order Count =
+CALCULATE(
+    DISTINCTCOUNT(Orders[OrderID]),
+    Orders[OrderStatus] <> "Cancelled"
+)
+
+
+30. REPEAT CUSTOMERS
+
+Purpose: Counts customers who have placed more than one non-cancelled order.
+
+Repeat Customers =
+COUNTROWS(
+    FILTER(
+        VALUES(Customers[CustomerID]),
+        [Customer Order Count] > 1
+    )
+)
+
+
+31. NEW CUSTOMERS
+
+Purpose: Counts customers who have placed exactly one non-cancelled order.
+
+New Customers =
+COUNTROWS(
+    FILTER(
+        VALUES(Customers[CustomerID]),
+        [Customer Order Count] = 1
+    )
+)
+
+32. ORDER COUNT BY STATUS
+
+Purpose: Counts all orders by their order status, including cancelled orders.
+
+Order Count by Status =
+DISTINCTCOUNT(Orders[OrderID])
+
+
