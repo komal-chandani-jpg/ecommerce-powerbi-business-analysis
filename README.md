@@ -78,6 +78,26 @@ Download or clone this repository.
 Locate the Power BI .pbix report file.
 Open the file using Microsoft Power BI Desktop.
 Explore the dashboard pages, visualizations, and KPIs.
+
+## Dashboard Preview
+### 1. Executive Dashboard
+![Executive Dashboard](executive-dashboard.png)
+
+### 2. Sales Dashboard
+![Sales Dashboard](sales-dashboard.png)
+
+### 3. Customers Dashboard
+![Customers Dashboard](customers-dashboard.png)
+
+### 4. Returns and Operations Dashboard
+![Returns and Operations Dashboard](returns-and-operations-dashboard.png)
+
+### 5. Product and Profitability Dashboard
+![Product and Profitability Dashboard](product-and-profitability-dashboard.png)
+
+### 6. Management Insight Dashboard
+![Management Insight Dashboard](management-insight-dashboard.png)
+
 12. Conclusion
 This project demonstrates practical experience in data cleaning, data transformation, data modeling, DAX calculations, data visualization, and business analysis using Power BI.
 
@@ -86,3 +106,5 @@ It showcases how business data can be converted into meaningful insights to supp
 Tools Used: Microsoft Power BI | Power Query | DAX | Microsoft Excel
 
 Project Type: E-Commerce Data Analytics & Business Intelligence
+
+
